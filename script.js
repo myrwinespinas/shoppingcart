@@ -48,6 +48,7 @@ const elements = {
   closeCart: document.getElementById('close-cart'),
   overlay: document.getElementById('overlay'),
   checkoutBtn: document.getElementById('checkout-btn'),
+  clearCartBtn: document.getElementById('clear-cart-btn'),
   toast: document.getElementById('toast')
 };
 
@@ -208,13 +209,17 @@ function clearCart() {
 function openCart() {
   elements.cartDrawer.classList.add('open');
   elements.cartDrawer.classList.remove('hidden');
-  elements.overlay.classList.remove('hidden');
+  if (elements.overlay) {
+    elements.overlay.classList.remove('hidden');
+  }
   elements.cartDrawer.setAttribute('aria-hidden', 'false');
 }
 
 function closeCart() {
   elements.cartDrawer.classList.remove('open');
-  elements.overlay.classList.add('hidden');
+  if (elements.overlay) {
+    elements.overlay.classList.add('hidden');
+  }
   elements.cartDrawer.setAttribute('aria-hidden', 'true');
 }
 
@@ -282,12 +287,12 @@ document.addEventListener('DOMContentLoaded', () => {
   elements.productGrid.addEventListener('click', handleProductClick);
   elements.cartButton.addEventListener('click', openCart);
   elements.closeCart.addEventListener('click', closeCart);
-  elements.overlay.addEventListener('click', handleOverlayClick);
+  if (elements.overlay) {
+    elements.overlay.addEventListener('click', handleOverlayClick);
+  }
   elements.cartItems.addEventListener('click', handleCartItemClick);
   elements.checkoutBtn.addEventListener('click', handleCheckout);
-
-  const clearCartBtn = document.getElementById('clear-cart-btn');
-  if (clearCartBtn) {
-    clearCartBtn.addEventListener('click', clearCart);
+  if (elements.clearCartBtn) {
+    elements.clearCartBtn.addEventListener('click', clearCart);
   }
 });
